@@ -1,0 +1,23 @@
+import java.util.ArrayList;
+import java.util.List;
+
+class Solution {
+    public List<Integer> sequentialDigits(int low, int high) {
+        List<Integer> result = new ArrayList<>();
+
+        // Build numbers from consecutive slices of "123456789".
+        String digits = "123456789";
+
+        for (int length = 2; length <= 9; length++) {
+            for (int start = 0; start + length <= digits.length(); start++) {
+                int number = Integer.parseInt(digits.substring(start, start + length));
+
+                if (number >= low && number <= high) {
+                    result.add(number);
+                }
+            }
+        }
+
+        return result;
+    }
+}
